@@ -1,30 +1,36 @@
-# Maya Office Tools v1
+# Maya Tools
 
-Project ini TERPISAH dari Maya Tools foto. Jangan gabungkan repository, deployment, URL API, atau source code keduanya.
+Project web tools terpisah untuk Maya AI. Versi awal menggunakan pemrosesan browser (client-side), tanpa VPS, database, atau backend yang harus terus hidup.
 
-## Fitur awal
-- Membuat DOCX, PDF, XLSX.
-- Membaca metadata dasar DOCX/PDF/XLSX.
-- Mengubah nilai sel XLSX dan mengganti teks sederhana di DOCX.
-- API mendukung penggabungan dan pemisahan PDF.
-- Pemrosesan file di browser/WebView; dokumen tidak dikirim ke server oleh library ini.
+## Fitur
+- Hapus background AI menggunakan `@imgly/background-removal`.
+- Kompres JPG/PNG/WebP.
+- Resize gambar dengan preset HD dan Full HD.
+- Hapus background lalu ganti dengan warna solid.
+- Membuat PDF dan DOCX dari teks.
 
-## Menjalankan
-`npm install` lalu `npm run dev`.
+## Deploy gratis ke Vercel
+1. Buat repository GitHub baru bernama `maya-tools`.
+2. Upload seluruh isi folder ini ke repository (jangan upload `node_modules`).
+3. Buka https://vercel.com/ lalu pilih **Add New → Project**.
+4. Import repository tersebut.
+5. Framework Preset: **Vite**.
+6. Build Command: `npm run build`.
+7. Output Directory: `dist`.
+8. Klik **Deploy**. Tidak perlu Environment Variables.
 
-## Deploy Vercel
-Buat repository baru untuk folder ini. Import repository baru di Vercel. Root Directory harus folder yang berisi package.json. Build Command `npm run build`; Output Directory `dist`.
+## Menjalankan lokal
+Memerlukan Node.js 20+:
 
-## API Maya
-Setelah deploy, import `https://DOMAIN/maya-office-api.js?v=1`.
-Contoh:
-```js
-const office = await import('https://DOMAIN/maya-office-api.js?v=1');
-const result = await office.createWord({filename:'Catatan.docx',title:'Catatan',paragraphs:['Isi paragraf pertama','Isi paragraf kedua']});
-office.download(result);
+```bash
+npm install
+npm run dev
 ```
 
-## Batasan yang perlu diketahui
-- Penggantian teks DOCX dasar tidak selalu menemukan teks yang dipecah Word menjadi beberapa XML run; format kompleks perlu editor DOCX khusus.
-- PDF-lib bisa menggabungkan/memisahkan halaman dan mengubah struktur PDF, tetapi bukan editor teks PDF penuh. Edit teks PDF memerlukan pendekatan overlay atau konversi dokumen.
-- Versi pertama ini adalah fondasi. Integrasi Android Maya untuk menampilkan progress dan mengirim Blob sebagai attachment masih tahap berikutnya.
+## Catatan
+- Ini website statis, bukan backend/server pribadi.
+- Pengolahan gambar, PDF, dan DOCX berjalan di browser.
+- Model penghapus background diunduh ketika pertama kali digunakan. Butuh internet dan bisa cukup besar. Kinerja bergantung perangkat, RAM, browser/WebView, dan dukungan WebAssembly/WebGPU.
+- Foto tidak dikirim ke server Maya Tools oleh aplikasi ini. Model AI diambil dari infrastruktur library pihak ketiga.
+- Uji dahulu di Chrome Android. Android WebView mungkin memiliki batas memori atau kompatibilitas berbeda.
+- Untuk menghubungkan ke Maya AI, kita perlu menambahkan modul integrasi/bridge. URL website saja belum membuat aplikasi chat bisa memanggil fungsi JavaScript di dalamnya secara otomatis.
